@@ -24,6 +24,30 @@
           "value": "该猜想问，累积步长概率的乘积能否逐点支配所有在各层嵌套单纯形面上满足总次数限制的下界多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The simplex includes all its faces and deterministic step laws. Time zero is the recurrence initial value. At the largest specialization index the retained prefix is the full cumulative coordinate list and the tail of constant entries is empty.",
+        "correspondence": {
+          "conclusion": "For each permitted step bound the product belongs to the restricted class, and every restricted member evaluates to a value at most that of the product at every closed-simplex point.",
+          "correspondence": "Zero-based finite indices represent source step labels shifted by one. The real sequences satisfying the initial value and recurrence form a singleton at each simplex point. Polynomial substitution eliminates the trailing cumulative variables before the degree test.",
+          "definitions": "Section Two gives the recurrence, the partial-sum product, the closed simplex, the pointwise order, the unrestricted minorant class, and the nested cumulative-coordinate degree conditions. The specialization on page seven confirms the endpoint of the adjacent-difference change of variables.",
+          "hypotheses": "The step bound is at least three. Simplex points may have zero masses. A candidate polynomial has real coefficients, total degree at most one less than the step bound, satisfies every positive-time renewal lower bound, and meets every specified specialization degree cap.",
+          "reviewer": "site-review-Iu74D-nYX6DN_zP5ZW6Nk4Sb1EcFJbbFTAEIJy-04J4",
+          "scope": "The first clause concerns maximality in the unrestricted class and has a separate permanent topic. The original article proves the three-step case of both clauses and studies the absence of a largest element in the unrestricted class in a distinct theorem.",
+          "source_statement": "Nikolai Nikolov and Mladen Savov explicitly assert that the product is largest in the restricted class in the second clause of Conjecture Three dot Seven, page five of arXiv version two."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite indices, real coefficients, multivariate polynomials, evaluation, total degree, sums and products. It defines the probability domain and renewal law directly from Section Two.",
+        "domains": "The step bound and times are natural numbers. Masses and polynomial coefficients are real. The probability domain has one fewer free coordinate than the step bound, with the remaining mass fixed by normalization.",
+        "evidence": {
+          "audit_sha256": "19279b9581e2009fc68fd796c1727846dd681bf1202f852bbb9fe954deae1f4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73ce64bcff5a935cb2473685c0d6703dda96892419925ef06df15a20d1f686ef"
+        },
+        "nonvacuity": "The probability domain includes deterministic laws. The renewal recurrence defines a unique sequence at every point by recursion on time. The source lower-bound result and the product of retained cumulative coordinates supply a member of the restricted class.",
+        "preparer": "site-publication-3751abc7b3c241a73144db5f970061be0a933b23",
+        "reviewer": "site-review-Iu74D-nYX6DN_zP5ZW6Nk4Sb1EcFJbbFTAEIJy-04J4",
+        "source_sha256": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304",
+        "target_digest": "593258a6bb49c3c0206ba5957fc5dd3dcad0df917d2c6cf0bb8aa5b578fd3728"
+      },
       "source": {
         "authors": [
           "Nikolai Nikolov",
@@ -35,7 +59,7 @@
         "revision": "3751abc7b3c241a73144db5f970061be0a933b23",
         "sha256": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "593258a6bb49c3c0206ba5957fc5dd3dcad0df917d2c6cf0bb8aa5b578fd3728"
     }
   }
