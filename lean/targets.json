@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233518-EBCF-NikolovSavovLargestRestrictedRenewalMinorant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 3$, is $Q_k$ the largest element of $\\widehat{\\mathcal A}_k$ in the pointwise order on $A_k$? The conjecture asserts both $Q_k\\in\\widehat{\\mathcal A}_k$ and\n$$\nP(p)\\le Q_k(p)\\qquad\\text{for every }P\\in\\widehat{\\mathcal A}_k\\text{ and every }p\\in A_k.\n$$",
+          "title": "Nikolov–Savov conjecture on the largest restricted renewal minorant",
+          "value": "The conjecture asks whether the product of cumulative step probabilities dominates every polynomial lower bound in the class defined by total-degree restrictions on nested simplex faces."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，$Q_k$ 是否都是 $\\widehat{\\mathcal A}_k$ 在 $A_k$ 上逐点次序下的最大元？猜想同时断言 $Q_k\\in\\widehat{\\mathcal A}_k$，且\n$$\nP(p)\\le Q_k(p)\\qquad\\text{对所有 }P\\in\\widehat{\\mathcal A}_k\\text{ 和所有 }p\\in A_k\\text{ 成立。}\n$$",
+          "title": "尼科洛夫–萨沃夫关于受限更新下界多项式最大元的猜想",
+          "value": "该猜想问，累积步长概率的乘积能否逐点支配所有在各层嵌套单纯形面上满足总次数限制的下界多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Nikolov",
+          "Mladen Savov"
+        ],
+        "locator": "Section Three, Conjecture Three dot Seven, second clause, on page five. Section Two defines the renewal masses and the product on page two, and the simplex, pointwise order and both polynomial classes on page three.",
+        "path": "README.md",
+        "prior_credit": "Nikolai Nikolov and Mladen Savov proposed the assertion and proved its case with three allowed step sizes in Proposition Three dot Eight. The fixed TruReTuring proof for the first clause supplies the counterexample polynomial and its renewal lower bounds. Specializing the same polynomial in cumulative coordinates verifies the additional degree conditions for the second clause.",
+        "revision": "3751abc7b3c241a73144db5f970061be0a933b23",
+        "sha256": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304"
+      },
+      "state": "preparing",
+      "target_digest": "593258a6bb49c3c0206ba5957fc5dd3dcad0df917d2c6cf0bb8aa5b578fd3728"
+    }
+  }
 }
