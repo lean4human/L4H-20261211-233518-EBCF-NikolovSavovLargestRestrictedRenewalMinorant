@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes three and four, and each admitted bound permits a distribution supported on fewer than that many different steps.",
+      "clause": "step-bound",
+      "conclusion": "For each admitted step bound the Lean consequent asks for the product to belong to the restricted class and dominate every member there.",
+      "definitions": "The step bound fixes the number of real coordinates and the maximal index allowed in the renewal sum throughout the proposition.",
+      "dependencies": "Section Three states this quantifier in Conjecture Three dot Seven. The conventions for admissible step masses come from Section Two.",
+      "hypotheses": "The sole hypothesis on the outer step bound is that it is at least three, with no condition on whether the highest mass is positive.",
+      "nonvacuity": "Three already satisfies the outer guard, and for each larger bound the zero vector is in the closed simplex.",
+      "quantifiers": "The outer binder ranges over every natural number and the hypothesis restricts it to three or more, exactly the positive integers in the source assertion.",
+      "scope_and_credit": "Nikolai Nikolov and Mladen Savov posed the assertion for every step bound at least three and prove the case with three allowed steps in Proposition Three dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities include zero coordinates, zero residual mass, and deterministic or periodic laws. The range of steps starts at one.",
+      "clause": "simplex-and-step-masses",
+      "conclusion": "The finite sum over the first coordinates is exactly the sum in the source simplex and the residual makes all step masses sum to one.",
+      "definitions": "The first coordinates are ordinary real numbers. The last mass is one minus their sum. A Lean index denotes the source step one greater than that index.",
+      "dependencies": "Section Two gives the normalized step law on page two and the closed simplex in equation Two dot Six on page three.",
+      "hypotheses": "Coordinatewise nonnegativity and the upper bound of one on the sum characterize the simplex and imply nonnegative residual mass.",
+      "nonvacuity": "For example all explicit masses can be zero, which gives a valid deterministic law at the last step.",
+      "quantifiers": "Every point is a vector of the first step probabilities, indexed by the finite set with one fewer coordinate than the step bound.",
+      "scope_and_credit": "The probability domain is the common setup of both clauses of the original conjecture by Nikolai Nikolov and Mladen Savov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first positive time only step one occurs. The initial value is used when the actual step equals the current time.",
+      "clause": "renewal-law",
+      "conclusion": "The Lean predicate characterizes the same sequence as the recurrence in the source. Bounds for all sequences satisfying the law therefore apply to the unique renewal sequence.",
+      "definitions": "The initial value is one and each summand uses the mass of the actual step, paired with the renewal mass at the present time minus that step.",
+      "dependencies": "The law comes from equation Two dot Two on page two and relies on the stated step distribution. The Lean expression uses finite sums.",
+      "hypotheses": "The finite summation range corresponds to steps from one through the smaller of the current time and the step bound.",
+      "nonvacuity": "Every time used on the right is strictly earlier, so recursion constructs a sequence and induction gives uniqueness for each fixed point.",
+      "quantifiers": "For each fixed simplex point the law is imposed on real sequences on the natural numbers and requires the recurrence at every positive time.",
+      "scope_and_credit": "Nikolov and Savov give the recurrence in Section Two, as a definition underlying the conjecture about the restricted class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero fixes the recurrence but is outside the minorant condition. Equality with a renewal mass and a polynomial of degree equal to the bound are allowed.",
+      "clause": "positive-time-minorants",
+      "conclusion": "Being below the minimum of the positive-time masses is equivalent to being below each of them. The Lean bound points from the polynomial to the renewal mass.",
+      "definitions": "The ambient multivariate polynomial ring and its total degree match the source polynomial set and its maximum combined monomial power.",
+      "dependencies": "Equations Two dot Four and Two dot Seven give the minimum and the class. Corollary Three dot Four expresses the same minimum over an initial finite range.",
+      "hypotheses": "The degree bound is one less than the step bound. The recurrence predicate specifies the only renewal sequence for each simplex point.",
+      "nonvacuity": "The zero polynomial is a lower bound since nonnegative step masses propagate nonnegativity from the initial value through the recurrence.",
+      "quantifiers": "For each real polynomial admitted to the class, the lower bound holds for every simplex point and every positive integer time.",
+      "scope_and_credit": "The original unrestricted class is the starting point for the second clause. The later Trureturing proof provides a witness satisfying these unrestricted bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first factor is the first mass and the final factor stops just before the last step. Zero factors at boundary points are included.",
+      "clause": "partial-sum-product",
+      "conclusion": "Evaluating the Lean product at an arbitrary simplex point gives the product of cumulative step probabilities in the source.",
+      "definitions": "Each factor is a finite polynomial sum containing exactly the variables whose indices are at most that factor index.",
+      "dependencies": "Equation Two dot Five defines the product, and Proposition Three dot Five gives the renewal lower bound used to identify its membership.",
+      "hypotheses": "The first coordinates are the polynomial variables and the normalizing residual mass does not enter the factors.",
+      "nonvacuity": "A simplex point with first mass one makes all factors one, so the defined product is a genuine polynomial on the domain.",
+      "quantifiers": "For each admitted step bound a factor is included for every partial sum with endpoint from one through one less than the step bound.",
+      "scope_and_credit": "Nikolov and Savov introduced this particular polynomial and ask about its position in the restricted class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index a single cumulative coordinate remains. At the final index no coordinates are set to one and the inverse coordinate change is used in full.",
+      "clause": "cumulative-specialization",
+      "conclusion": "Total degree of the resulting expression in the original ambient ring equals its total degree in the retained variables because the omitted variables do not occur.",
+      "definitions": "Lean supplies the first cumulative coordinate minus zero and then adjacent cumulative differences. Beyond the retained prefix each cumulative coordinate is the constant one.",
+      "dependencies": "The change of variables preceding equation Two dot Nine and the worked specialization on page seven determine the adjacent differences. The last printed index on page three is a typographical slip.",
+      "hypotheses": "Real coefficients are preserved by the constant embedding, and only the first prescribed number of variables can appear after specialization.",
+      "nonvacuity": "For three allowed steps the first specialization is evaluation of the original polynomial at the first mass and its complement, exactly the substitution printed in Proposition Three dot Eight.",
+      "quantifiers": "For each polynomial and each admitted specialization index the substitution is defined on all original polynomial variables.",
+      "scope_and_credit": "The source is the coordinate definition of Nikolov and Savov, with the terminal coordinate read according to its dimension and the authors’ explicit three-step substitution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest and largest permitted indices are both tested. At the last index the full cumulative polynomial is retained.",
+      "clause": "restricted-class",
+      "conclusion": "The Lean predicate includes exactly the restrictions of equation Two dot Nine and therefore defines the class in the second conjunct of the paper conjecture.",
+      "definitions": "Membership is the unrestricted total-degree and renewal-bound conditions together with a separate total-degree test for each cumulative specialization.",
+      "dependencies": "Equation Two dot Nine gives the degree tests and uses the preceding coordinate change, simplex and unrestricted minorant definitions.",
+      "hypotheses": "Every member must be an unrestricted minorant before any of the additional tests. Each test allows equality at the stated degree bound.",
+      "nonvacuity": "The source lower-bound proposition places the product in the original class and its specialization is a product of exactly the retained prefix of variables.",
+      "quantifiers": "The restriction is tested for every integer specialization index from one through the step bound minus one, and the Lean natural interval is equivalent.",
+      "scope_and_credit": "Nikolov and Savov introduce the restriction. The fixed Trureturing declaration settles unrestricted maximality, and the implementation handoff documents additional specialization checks for the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes every boundary point and allows equality, including self-comparison. The three-step special case remains within the universal statement.",
+      "clause": "pointwise-largest",
+      "conclusion": "The Lean conjunct requires membership of the product itself. The other conjunct places the value of each competing polynomial below or equal to the product value.",
+      "definitions": "The source’s largest element is an element of the class that lies above every member in the non-strict pointwise order.",
+      "dependencies": "The largest-element definition on page three and the second clause of Conjecture Three dot Seven on page five jointly determine the proposition.",
+      "hypotheses": "Only members of the restricted class are compared, and membership incorporates the unrestricted bounds and all specified cumulative degree tests.",
+      "nonvacuity": "The product is a class member by the source lower bound and its specialized degree. The universal comparison quantifies over a populated class.",
+      "quantifiers": "At each admitted step bound the Lean target asserts one membership claim and a pointwise inequality for every restricted polynomial at every simplex point.",
+      "scope_and_credit": "The authors prove the three-step case. The fixed upstream theorem states a negation of the first clause. The handoff reports a four-step witness extension, with formal specialization and target linkage pending.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73ce64bcff5a935cb2473685c0d6703dda96892419925ef06df15a20d1f686ef",
+  "repository": "lean4human/L4H-20261211-233518-EBCF-NikolovSavovLargestRestrictedRenewalMinorant",
+  "reviewer_operation": "site-review-Iu74D-nYX6DN_zP5ZW6Nk4Sb1EcFJbbFTAEIJy-04J4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchors account for the complete independently posed second clause of Conjecture Three dot Seven. They cover the step bound and its quantifier, the closed simplex and residual mass, the initial value and the entire positive-time recurrence, the ordinary total-degree and renewal bounds, the partial-sum product, the cumulative coordinate substitution, every prefix degree test, and both parts of largest-element status. The printed end index in the change of variables is resolved by the number of polynomial variables and the explicit specialization in the proof on page seven. The pointwise inequality and the separate original maximality clause are read in the order defined by the authors on page three.",
+  "source_digest": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304",
+  "target_id": "proposition"
+}
