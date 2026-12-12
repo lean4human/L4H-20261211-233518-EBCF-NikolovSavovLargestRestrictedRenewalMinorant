@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 3$, is $Q_k$ the largest element of $\\widehat{\\mathcal A}_k$ in the pointwise order on $A_k$? The conjecture asserts both $Q_k\\in\\widehat{\\mathcal A}_k$ and",
+      "id": "step-bound",
+      "lean_fragment": "  ∀ k : ℕ, 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_k=\\left\\{p=(p_1,\\ldots,p_{k-1})\\in\\mathbb R^{k-1}:\\ p_i\\ge0\\ (1\\le i\\le k-1),\\ \\sum_{i=1}^{k-1}p_i\\le1\\right\\}.\n$$\nFor $p\\in A_k$, set $p_k=1-\\sum_{i=1}^{k-1}p_i$. The renewal masses are given by",
+      "id": "simplex-and-step-masses",
+      "lean_fragment": "    let inSimplex := fun (p : Fin (k - 1) → ℝ) =>\n      (∀ i, 0 ≤ p i) ∧ Finset.sum Finset.univ p ≤ 1\n    let stepMass := fun (p : Fin (k - 1) → ℝ) (i : ℕ) =>\n      if hi : i < k - 1 then p ⟨i, hi⟩\n      else if i + 1 = k then 1 - Finset.sum Finset.univ p else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p\\in A_k$, set $p_k=1-\\sum_{i=1}^{k-1}p_i$. The renewal masses are given by\n$$\nu_0(p)=1,\\qquad u_n(p)=\\sum_{\\ell=1}^{\\min(n,k)}p_\\ell u_{n-\\ell}(p)\\quad(n\\ge1).\n$$",
+      "id": "renewal-law",
+      "lean_fragment": "    let renewalLaw := fun (p : Fin (k - 1) → ℝ) (u : ℕ → ℝ) =>\n      u 0 = 1 ∧\n        ∀ n : ℕ, 1 ≤ n →\n          u n = Finset.sum (Finset.univ : Finset (Fin (min n k))) (fun i =>\n            stepMass p i.val * u (n - (i.val + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal A_k=\\left\\{P\\in\\mathbb R[p_1,\\ldots,p_{k-1}]:\\ \\deg P\\le k-1,\\ P(p)\\le u_n(p)\\ \\text{for every }p\\in A_k\\text{ and }n\\ge1\\right\\}.",
+      "id": "positive-time-minorants",
+      "lean_fragment": "    let inRestrictedClass := fun (P : MvPolynomial (Fin (k - 1)) ℝ) =>\n      P.totalDegree ≤ k - 1 ∧\n        (∀ p, inSimplex p → ∀ u, renewalLaw p u →\n          ∀ n : ℕ, 1 ≤ n → MvPolynomial.eval p P ≤ u n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_k(p)=\\prod_{j=1}^{k-1}\\left(\\sum_{\\ell=1}^{j}p_\\ell\\right),\\qquad",
+      "id": "partial-sum-product",
+      "lean_fragment": "    let Q : MvPolynomial (Fin (k - 1)) ℝ :=\n      Finset.prod (Finset.univ : Finset (Fin (k - 1))) (fun j =>\n        Finset.sum (Finset.univ : Finset (Fin (k - 1))) (fun i =>\n          if i ≤ j then MvPolynomial.X i else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\deg$ denotes total degree. In cumulative coordinates $s_i=\\sum_{\\ell=1}^{i}p_\\ell$, with $s_0=0$, define\n$$\n\\widehat P(s_1,\\ldots,s_{k-1})=P(s_1-s_0,\\ldots,s_{k-1}-s_{k-2}),\\qquad\n\\widehat P_j(s_1,\\ldots,s_j)=\\widehat P(s_1,\\ldots,s_j,\\underbrace{1,\\ldots,1}_{k-1-j}).\n$$",
+      "id": "cumulative-specialization",
+      "lean_fragment": "    let restrictedPolynomial := fun (P : MvPolynomial (Fin (k - 1)) ℝ) (j : ℕ) =>\n      let cumulative : Fin (k - 1) → MvPolynomial (Fin (k - 1)) ℝ :=\n        fun i => if i.val < j then MvPolynomial.X i else 1\n      MvPolynomial.eval₂Hom (MvPolynomial.C : ℝ →+* MvPolynomial (Fin (k - 1)) ℝ)\n        (fun i =>\n          cumulative i -\n            (if 0 < i.val then\n              cumulative ⟨i.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le i.val 1) i.isLt⟩\n            else 0)) P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The restricted class is\n$$\n\\widehat{\\mathcal A}_k=\\left\\{P\\in\\mathcal A_k:\\ \\deg\\widehat P_j\\le j\\ \\text{for every integer }1\\le j\\le k-1\\right\\}.\n$$",
+      "id": "restricted-class",
+      "lean_fragment": "    let inRestrictedClass := fun (P : MvPolynomial (Fin (k - 1)) ℝ) =>\n      P.totalDegree ≤ k - 1 ∧\n        (∀ p, inSimplex p → ∀ u, renewalLaw p u →\n          ∀ n : ℕ, 1 ≤ n → MvPolynomial.eval p P ≤ u n) ∧\n        (∀ j : ℕ, 1 ≤ j → j ≤ k - 1 → (restrictedPolynomial P j).totalDegree ≤ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 3$, is $Q_k$ the largest element of $\\widehat{\\mathcal A}_k$ in the pointwise order on $A_k$? The conjecture asserts both $Q_k\\in\\widehat{\\mathcal A}_k$ and\n$$\nP(p)\\le Q_k(p)\\qquad\\text{for every }P\\in\\widehat{\\mathcal A}_k\\text{ and every }p\\in A_k.\n$$",
+      "id": "pointwise-largest",
+      "lean_fragment": "    inRestrictedClass Q ∧\n      ∀ (P : MvPolynomial (Fin (k - 1)) ℝ), inRestrictedClass P →\n        ∀ p, inSimplex p → MvPolynomial.eval p P ≤ MvPolynomial.eval p Q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3751abc7b3c241a73144db5f970061be0a933b23",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the discrete renewal recurrence and cumulative coordinate specialization with finite real polynomials. It requires the product to belong to the restricted class and to dominate every member at every probability point.",
+      "credit": "Nikolai Nikolov and Mladen Savov posed the restricted largest-element assertion and proved the case with three allowed step sizes. Trureturing formalized the refutation of unrestricted maximality and supplied the polynomial witness used in the subsequent restricted-class check.",
+      "motivation": "The smallest positive-time renewal mass is an envelope of polynomial functions on the probability simplex. The conjecture asks whether the product of cumulative step probabilities is the greatest lower-bound polynomial among those whose total degrees stay within the prescribed limits on nested faces.",
+      "statement": "For every integer $k\\ge 3$, is $Q_k$ the largest element of $\\widehat{\\mathcal A}_k$ in the pointwise order on $A_k$? The conjecture asserts both $Q_k\\in\\widehat{\\mathcal A}_k$ and\n$$\nP(p)\\le Q_k(p)\\qquad\\text{for every }P\\in\\widehat{\\mathcal A}_k\\text{ and every }p\\in A_k.\n$$",
+      "title": "Nikolov–Savov conjecture on the largest restricted renewal minorant"
+    },
+    "zh": {
+      "contribution": "目标用有限多个变量的实系数多项式和离散更新递推表达原题，明确给出累积坐标的代入与各层总次数限制，同时要求乘积属于受限类并在所有单纯形点支配该类每个成员。",
+      "credit": "尼古拉·尼科洛夫和姆拉登·萨沃夫提出受限类最大元的断言，并证明了允许三种步长的情形。Trureturing 形式化否证了未受限类中的极大性，其反例多项式也用于随后对受限类的核对。",
+      "motivation": "所有正整数时刻的更新概率的最小值，在概率单纯形上形成一个由多项式确定的包络。这个猜想问，在各层嵌套面上满足规定总次数限制的下界多项式中，累积步长概率的乘积是否为最大元。",
+      "statement": "对每个整数 $k\\ge 3$，$Q_k$ 是否都是 $\\widehat{\\mathcal A}_k$ 在 $A_k$ 上逐点次序下的最大元？猜想同时断言 $Q_k\\in\\widehat{\\mathcal A}_k$，且\n$$\nP(p)\\le Q_k(p)\\qquad\\text{对所有 }P\\in\\widehat{\\mathcal A}_k\\text{ 和所有 }p\\in A_k\\text{ 成立。}\n$$",
+      "title": "尼科洛夫–萨沃夫关于受限更新下界多项式最大元的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233518-EBCF-NikolovSavovLargestRestrictedRenewalMinorant",
+  "review_scope": {
+    "boundary_cases": "The simplex includes all its faces and deterministic step laws. Time zero is the recurrence initial value. At the largest specialization index the retained prefix is the full cumulative coordinate list and the tail of constant entries is empty.",
+    "correspondence": {
+      "conclusion": "For each permitted step bound the product belongs to the restricted class, and every restricted member evaluates to a value at most that of the product at every closed-simplex point.",
+      "correspondence": "Zero-based finite indices represent source step labels shifted by one. The real sequences satisfying the initial value and recurrence form a singleton at each simplex point. Polynomial substitution eliminates the trailing cumulative variables before the degree test.",
+      "definitions": "Section Two gives the recurrence, the partial-sum product, the closed simplex, the pointwise order, the unrestricted minorant class, and the nested cumulative-coordinate degree conditions. The specialization on page seven confirms the endpoint of the adjacent-difference change of variables.",
+      "hypotheses": "The step bound is at least three. Simplex points may have zero masses. A candidate polynomial has real coefficients, total degree at most one less than the step bound, satisfies every positive-time renewal lower bound, and meets every specified specialization degree cap.",
+      "reviewer": "site-review-Iu74D-nYX6DN_zP5ZW6Nk4Sb1EcFJbbFTAEIJy-04J4",
+      "scope": "The first clause concerns maximality in the unrestricted class and has a separate permanent topic. The original article proves the three-step case of both clauses and studies the absence of a largest element in the unrestricted class in a distinct theorem.",
+      "source_statement": "Nikolai Nikolov and Mladen Savov explicitly assert that the product is largest in the restricted class in the second clause of Conjecture Three dot Seven, page five of arXiv version two."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite indices, real coefficients, multivariate polynomials, evaluation, total degree, sums and products. It defines the probability domain and renewal law directly from Section Two.",
+    "domains": "The step bound and times are natural numbers. Masses and polynomial coefficients are real. The probability domain has one fewer free coordinate than the step bound, with the remaining mass fixed by normalization.",
+    "nonvacuity": "The probability domain includes deterministic laws. The renewal recurrence defines a unique sequence at every point by recursion on time. The source lower-bound result and the product of retained cumulative coordinates supply a member of the restricted class.",
+    "preparer": "site-publication-3751abc7b3c241a73144db5f970061be0a933b23",
+    "reviewer": "site-review-Iu74D-nYX6DN_zP5ZW6Nk4Sb1EcFJbbFTAEIJy-04J4",
+    "source_sha256": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304",
+    "target_digest": "593258a6bb49c3c0206ba5957fc5dd3dcad0df917d2c6cf0bb8aa5b578fd3728"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Nikolov",
+      "Mladen Savov"
+    ],
+    "locator": "Section Three, Conjecture Three dot Seven, second clause, on page five. Section Two defines the renewal masses and the product on page two, and the simplex, pointwise order and both polynomial classes on page three.",
+    "path": "README.md",
+    "prior_credit": "Nikolai Nikolov and Mladen Savov proposed the assertion and proved its case with three allowed step sizes in Proposition Three dot Eight. The fixed TruReTuring proof for the first clause supplies the counterexample polynomial and its renewal lower bounds. Specializing the same polynomial in cumulative coordinates verifies the additional degree conditions for the second clause.",
+    "revision": "3751abc7b3c241a73144db5f970061be0a933b23",
+    "sha256": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304"
+  },
+  "source_digest": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304",
+  "sources": {
+    "README.md": {
+      "sha256": "26e2efa9e06c5d2abd1780f12dd03928d5e9543aec129d5048a0bff57f3a1304"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k →\n    let inSimplex := fun (p : Fin (k - 1) → ℝ) =>\n      (∀ i, 0 ≤ p i) ∧ Finset.sum Finset.univ p ≤ 1\n    let stepMass := fun (p : Fin (k - 1) → ℝ) (i : ℕ) =>\n      if hi : i < k - 1 then p ⟨i, hi⟩\n      else if i + 1 = k then 1 - Finset.sum Finset.univ p else 0\n    let renewalLaw := fun (p : Fin (k - 1) → ℝ) (u : ℕ → ℝ) =>\n      u 0 = 1 ∧\n        ∀ n : ℕ, 1 ≤ n →\n          u n = Finset.sum (Finset.univ : Finset (Fin (min n k))) (fun i =>\n            stepMass p i.val * u (n - (i.val + 1)))\n    let restrictedPolynomial := fun (P : MvPolynomial (Fin (k - 1)) ℝ) (j : ℕ) =>\n      let cumulative : Fin (k - 1) → MvPolynomial (Fin (k - 1)) ℝ :=\n        fun i => if i.val < j then MvPolynomial.X i else 1\n      MvPolynomial.eval₂Hom (MvPolynomial.C : ℝ →+* MvPolynomial (Fin (k - 1)) ℝ)\n        (fun i =>\n          cumulative i -\n            (if 0 < i.val then\n              cumulative ⟨i.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le i.val 1) i.isLt⟩\n            else 0)) P\n    let inRestrictedClass := fun (P : MvPolynomial (Fin (k - 1)) ℝ) =>\n      P.totalDegree ≤ k - 1 ∧\n        (∀ p, inSimplex p → ∀ u, renewalLaw p u →\n          ∀ n : ℕ, 1 ≤ n → MvPolynomial.eval p P ≤ u n) ∧\n        (∀ j : ℕ, 1 ≤ j → j ≤ k - 1 → (restrictedPolynomial P j).totalDegree ≤ j)\n    let Q : MvPolynomial (Fin (k - 1)) ℝ :=\n      Finset.prod (Finset.univ : Finset (Fin (k - 1))) (fun j =>\n        Finset.sum (Finset.univ : Finset (Fin (k - 1))) (fun i =>\n          if i ≤ j then MvPolynomial.X i else 0))\n    inRestrictedClass Q ∧\n      ∀ (P : MvPolynomial (Fin (k - 1)) ℝ), inRestrictedClass P →\n        ∀ p, inSimplex p → MvPolynomial.eval p P ≤ MvPolynomial.eval p Q\n",
+    "state": "preparing",
+    "target_digest": "593258a6bb49c3c0206ba5957fc5dd3dcad0df917d2c6cf0bb8aa5b578fd3728"
+  },
+  "target_id": "proposition"
+}
